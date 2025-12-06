@@ -1,0 +1,69 @@
+{
+  "name": "crypto-portfolio-pro",
+  "version": "1.0.0",
+  "description": "Full-stack cryptocurrency portfolio tracking application (MERN)",
+  "private": true,
+  "author": "MiniMax Agent",
+  "license": "MIT",
+  "scripts": {
+    "install:backend": "cd backend && npm install",
+    "install:frontend": "cd frontend && npm install",
+    "install:all": "npm run install:backend && npm run install:frontend",
+    
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    
+    "build": "cd frontend && npm run build",
+    
+    "start": "npm run start:backend",
+    "start:backend": "cd backend && npm start",
+    
+    "seed": "cd backend && npm run seed",
+    
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test",
+    
+    "lint": "npm run lint:backend && npm run lint:frontend",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint",
+    
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    
+    "clean": "rm -rf backend/node_modules frontend/node_modules backend/logs",
+    
+    "setup": "npm run install:all && npm run seed",
+    "reset": "npm run clean && npm run setup"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-username/crypto-portfolio-pro.git"
+  },
+  "keywords": [
+    "cryptocurrency",
+    "portfolio",
+    "mern",
+    "react",
+    "nodejs",
+    "mongodb",
+    "express",
+    "real-time",
+    "charts",
+    "alerts"
+  ],
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}
